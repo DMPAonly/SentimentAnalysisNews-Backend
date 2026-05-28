@@ -11,7 +11,10 @@ load_dotenv()
 
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=[
+    "http://localhost:3000",
+    os.getenv("FRONTEND_URL")
+])
 
 NEWS_API_KEY = "2fbcfd18e35346c4bab971c32b1aaae5"
 
